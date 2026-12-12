@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#173f35"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><title>Milko Manager</title>
+<style>
+:root{--g:#173f35;--g2:#2d6c59;--bg:#f3f6f4;--card:#fff;--ink:#18231f;--muted:#718078;--line:#e3eae6;--red:#b43e3e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
+header{background:linear-gradient(135deg,var(--g),var(--g2));color:white;padding:20px 17px 17px;border-radius:0 0 22px 22px}
+.brand{font-size:23px;font-weight:800}.sub{font-size:12px;opacity:.8;margin-top:5px}
+.wrap{max-width:850px;margin:auto;padding:13px 13px 90px}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;font-size:12px}
+select,input,button{font:inherit}select,input{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);outline:none}
+label{display:block;font-size:13px;font-weight:700;margin:11px 0 6px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:13px 0}
+nav button{background:#e5eee9;color:var(--g);border:0;border-radius:10px;padding:10px 2px;font-size:11px;font-weight:700}
+nav button.active{background:var(--g);color:white}
+.panel{display:none}.panel.active{display:block}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.card,.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px}
+.kicker{color:var(--muted);font-size:12px}.num{font-size:21px;font-weight:800;margin-top:7px}
+h2{font-size:17px;margin:5px 0 12px}.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}
+.btn{border:0;background:var(--g);color:#fff;padding:12px 14px;border-radius:10px;font-weight:700;width:100%;margin-top:13px}
+.btn.secondary{background:#e7efeb;color:var(--g)}.btn.danger{background:#fff0f0;color:var(--red)}
+.small{font-size:11px;color:var(--muted);line-height:1.7}
+.notice{padding:10px;border-radius:10px;background:#fff8e7;color:#77591c;font-size:12px;line-height:1.7;margin:10px 0}
+.item{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);gap:8px}
+.item:last-child{border-bottom:0}.pill{font-size:11px;padding:5px 8px;border-radius:20px;background:#eaf2ee;color:var(--g);white-space:nowrap}
+.party{width:100%;text-align:right;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin:7px 0;color:var(--ink)}
+.party strong{display:block;margin-bottom:5px}.party .meta{display:flex;gap:6px;flex-wrap:wrap}
+.details{background:#f8faf9;border:1px solid var(--line);border-radius:12px;padding:11px;margin:6px 0 12px}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:560px}td,th{text-align:right;padding:9px 5px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted)}
+.hidden{display:none!important}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.field{background:#fbfdfc;border:1px solid #e3eae6;border-radius:12px;padding:9px 11px;margin:9px 0}
+.field label{margin:2px 0 7px}.field input,.field select{border:1px solid #cfdcd5;background:#fff}
+.field.missing{border:2px solid #c62828;background:#fff4f4}.field.missing label{color:#b42318}
+.field.missing input,.field.missing select{border:1.5px solid #c62828;background:#fffafa}
+.field .required{color:#c62828;font-weight:800}
+.form-intro{background:#edf5f0;border-radius:12px;padding:11px;margin:8px 0 13px;font-size:12px;line-height:1.8;color:#285344}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.form-actions{position:sticky;bottom:8px;background:#ffffffed;padding:8px;border-radius:12px;z-index:2}.balance-card{margin-top:12px!important;background:#fff7df!important;border:2px solid #d69b22!important;box-shadow:0 3px 12px #9b741b22}.balance-card .num{font-size:30px;color:#8a5b00}.balance-card .kicker{font-size:14px;font-weight:800;color:#795300}.balance-card .small{font-size:13px;font-weight:700;color:#795300}.invoice-actions{display:flex;gap:6px;flex-wrap:wrap}.invoice-actions button{width:auto;margin:4px 0;padding:8px 10px}.cancelled{opacity:.65;background:#fff2f2}.status{font-size:11px;border-radius:8px;padding:4px 7px;background:#e8f2ec;color:#245b4d}.status.bad{background:#ffe9e9;color:#a32222}.pending-card{border:1px solid #e3ae43;background:#fff9e9;border-radius:12px;padding:12px;margin:8px 0}.suggestions{font-size:11px;color:#718078;margin-top:4px}.nav-scroll{overflow:auto}.wide-table{overflow:auto}.muted-strike{text-decoration:line-through;color:#888}
+@media(min-width:600px){.cards{grid-template-columns:repeat(4,1fr)}nav button{font-size:13px}}
+</style></head>
+<body>
+<header><div class="brand">MILKO MANAGER</div><div class="sub">إدارة المشتريات والمبيعات والمخزون</div>
+<div class="topline"><span>المستخدم الحالي</span><div style="width:60%"><select id="user"><option>ضياء</option><option>الأخ</option><option>الوالدة</option></select></div></div></header>
+<div id="connectionStatus" class="notice" style="margin:10px 13px 0;max-width:824px">حالة الاتصال: جارٍ الفحص…</div>
+<div class="wrap">
+<div class="nav-scroll"><nav>
+<button class="active" data-tab="home">الرئيسية</button>
+<button data-tab="move">فاتورة جديدة</button>
+<button data-tab="purchases">الموردون</button>
+<button data-tab="sales">العملاء</button>
+<button data-tab="stock">المخزون</button>
+<button data-tab="buckets">المخازن</button>
+<button data-tab="production">التصنيع</button>
+</nav></div>
+<section id="home" class="panel active">
+<h2>ملخص المشروع</h2><div class="cards">
+<div class="card"><div class="kicker">إجمالي المشتريات</div><div class="num" id="purchasesTotal">0</div><div class="small">جنيه</div></div>
+<div class="card"><div class="kicker">إجمالي المبيعات</div><div class="num" id="salesTotal">0</div><div class="small">جنيه</div></div>
+<div class="card"><div class="kicker">المكسب التقديري</div><div class="num" id="profitTotal">0</div><div class="small">قبل المصروفات</div></div>
+<div class="card"><div class="kicker">عدد الفواتير</div><div class="num" id="count">0</div><div class="small">حركة مسجلة</div></div>
+<div class="card"><div class="kicker">المستخدمون</div><div class="num" id="usersCount">6</div><div class="small" id="usersNames">نبيل – ضياء – نجاة – سندس – أمنية – عبد المجيد</div></div></div>
+<div class="box" style="margin-top:10px"><div class="sectionhead"><h2>إدارة المستخدمين</h2><span class="pill">إضافة مستخدم</span></div>
+<div class="row"><input id="newUserName" placeholder="اكتب اسم الشخص الجديد"><button class="btn secondary" style="margin-top:0" id="addUser">إضافة</button></div>
+<div class="small" id="userMsg">تقدر تضيف أي شخص، وهيظهر اسمه في اختيار المستخدم عند تسجيل الحركات.</div></div>
+<div class="notice">تنبيه: النسخة الحالية تحفظ البيانات محليًا على هذا الجهاز. المزامنة السحابية وتسجيل الدخول برقم الموبايل لم يتم تفعيلهما بعد.</div>
+<div class="box"><h2>آخر الحركات</h2><div id="recent" class="small">لا توجد حركات مسجلة.</div></div>
+</section>
+<section id="move" class="panel"><div class="box">
+<h2>تسجيل فاتورة جديدة</h2>
+<div class="form-intro">املأ البيانات المطلوبة. لو نسيت أي خانة أساسية واضغط حفظ، البرنامج هيحددها بالأحمر وينقلك ليها مباشرة.</div>
+<div class="field" id="wrap-kind"><label for="kind">نوع الحركة <span class="required">*</span></label><select id="kind"><option value="شراء">مشتريات</option><option value="بيع">مبيعات</option></select></div>
+<div class="field" id="wrap-product"><label for="product">الصنف <span class="required">*</span></label><select id="product"><option>قشطة</option><option>زبدة بلدي</option><option>سمنة بلدي</option><option>لبن خض</option></select></div>
+<div class="field" id="typeWrap"><label for="subtype">نوع القشطة / الزبدة <span class="required">*</span></label><select id="subtype"><option value="">اختر النوع</option><option>بقري</option><option>جموسي</option><option>حادق بقري</option></select><div class="small">يظهر هذا الاختيار للقشطة والزبدة البلدي فقط.</div></div>
+<div class="field" id="wrap-unit"><label for="unit">وحدة القياس <span class="required">*</span></label><select id="unit"><option>جردل</option><option>كيلو</option><option>طن</option></select><div class="small">وزن الجردل المعتمد: 15 كيلو. الوحدات منفصلة ولا يتم تحويلها تلقائيًا.</div></div>
+<div class="form-grid"><div class="field" id="wrap-qty"><label for="qty">الكمية <span class="required">*</span></label><input id="qty" type="number" min="0.001" step="0.001" placeholder="مثال: 5"></div>
+<div class="field" id="wrap-price"><label for="price">سعر الوحدة (جنيه) <span class="required">*</span></label><input id="price" type="number" min="0" step="0.01" placeholder="مثال: 1200"></div></div>
+<div class="field" id="wrap-party"><label id="partyLabel" for="party">اسم المورد <span class="required">*</span></label><input id="party" list="partySuggestions" placeholder="اكتب اسم المورد" autocomplete="off"><datalist id="partySuggestions"></datalist></div>
+<div class="form-grid"><div class="field" id="wrap-date"><label for="date">تاريخ الحركة / التوريد <span class="required">*</span></label><input id="date" type="date"></div>
+<div class="field"><label for="buckets">عدد الجرادل (اختياري)</label><input id="buckets" type="number" min="0" step="1" placeholder="مثال: 5"></div></div>
+<div class="field"><label for="paid">المدفوع الآن (جنيه)</label><input id="paid" type="number" min="0" step="0.01" placeholder="لو كله آجل اتركه صفر"></div>
+<div class="field"><label for="note">ملاحظات (اختياري)</label><input id="note" placeholder="أي تفاصيل إضافية"></div>
+<div class="card" style="margin-top:12px;background:#f0f7f2"><div class="kicker">إجمالي الفاتورة</div><div class="num" id="total">0.00 جنيه</div></div><div class="card balance-card"><div class="kicker">المتبقي على العميل / المستحق للمورد</div><div class="num" id="remaining">0.00 جنيه</div><div class="small">يتحدث تلقائيًا أثناء إدخال الكمية والسعر والمدفوع.</div></div>
+<div class="form-actions"><button class="btn" id="save">حفظ الفاتورة</button></div><div id="msg" class="small" style="margin-top:8px"></div>
+</div></section>
+<section id="purchases" class="panel"><div class="box"><div class="sectionhead"><h2>حسابات الموردين</h2><span class="pill" id="supplierCount">0 مورد</span></div><div class="small">كل مورد يظهر منفصلًا. افتح اسمه لمراجعة التوريدات والتواريخ والجرادل والكميات والمبالغ والمدفوع والمتبقي.</div><div id="supplierList"></div></div></section>
+<section id="sales" class="panel"><div class="box"><div class="sectionhead"><h2>حسابات العملاء</h2><span class="pill" id="customerCount">0 عميل</span></div><div class="small">كل عميل يظهر منفصلًا. افتح اسمه لمراجعة فواتير البيع وتواريخها والأنواع والكميات والمبالغ والمدفوع والمتبقي.</div><div id="customerList"></div></div></section>
+<section id="partyDetail" class="panel">
+<div class="box">
+<button class="btn secondary" style="margin-top:0;width:auto" onclick="tab(selectedPartyKind==='شراء'?'purchases':'sales')">← رجوع للقائمة</button>
+<h2 id="partyTitle" style="margin-top:14px">تفاصيل الحساب</h2>
+<div id="partySummary"></div>
+<div class="details" style="margin-top:12px">
+<h2>تسجيل دفعة جديدة</h2>
+<div class="small" id="paymentHint">سجّل التحصيل أو السداد هنا دون تعديل الفواتير الأصلية.</div>
+<label id="paymentLabel">المبلغ (جنيه)</label><input id="paymentAmount" type="number" min="0.01" step="0.01" placeholder="اكتب المبلغ">
+<label>تاريخ الدفعة</label><input id="paymentDate" type="date">
+<label>ملاحظات</label><input id="paymentNote" placeholder="اختياري">
+<button class="btn" id="savePayment" onclick="savePayment()">حفظ الدفعة</button>
+<div id="paymentMsg" class="small"></div>
+</div>
+<h2 style="margin-top:18px">سجل التحصيلات والمدفوعات</h2>
+<div id="paymentHistory"></div>
+<h2 style="margin-top:18px">مراجعة الفواتير حسب اليوم</h2>
+<div class="small">اضغط على اليوم لعرض الفواتير المسجلة فيه. الدفعات الإضافية تظهر في سجل مستقل ولا تغيّر بيانات الفاتورة.</div>
+<div id="partyDays"></div>
+</div></section>
+<section id="buckets" class="panel"><div class="box"><h2>حركة الجرادل</h2><div class="small">الأرقام هنا تعتمد على خانة عدد الجرادل المسجلة صراحةً في فواتير الشراء والبيع، وعلى الجرادل المسحوبة للتصنيع. لا يتم تحويل الكيلو أو الطن إلى جرادل تلقائيًا.</div><div id="bucketSummary" class="cards" style="margin-top:10px"></div><h2 style="margin-top:18px">تفصيل الجرادل حسب نوع القشطة</h2><div id="bucketDetails"></div></div></section>
+<section id="production" class="panel"><div class="box"><h2>بدء تشغيلة تصنيع</h2><div class="form-intro">اسحب جرادل القشطة عند بدء التشغيلة. تُخصم فورًا من رصيد جرادل القشطة، وتظل التشغيلة معلقة حتى تسجل وزن الزبدة الناتجة بعد الخض.</div>
+<div class="field"><label for="prodType">نوع القشطة</label><select id="prodType"><option value="">اختر النوع</option><option>بقري</option><option>جموسي</option><option>حادق بقري</option></select></div>
+<div class="field"><label for="prodBuckets">عدد الجرادل المسحوبة</label><input id="prodBuckets" type="number" min="1" step="1" placeholder="مثال: 7"></div>
+<div class="field"><label for="prodDate">تاريخ بدء التشغيلة</label><input id="prodDate" type="date"></div>
+<div class="field"><label for="prodNote">ملاحظات (اختياري)</label><input id="prodNote" placeholder="مثال: التشغيلة في انتظار الخض"></div>
+<button class="btn" id="startProduction">بدء التشغيلة وخصم الجرادل</button><div id="prodMsg" class="small"></div></div>
+<div class="box" style="margin-top:10px"><h2>تشغيلات بانتظار تسجيل الناتج</h2><div class="small">تظل هنا مهما مر من وقت، حتى تدخل وزن الزبدة الناتجة.</div><div id="pendingProductions"></div></div>
+<div class="box" style="margin-top:10px"><h2>سجل التشغيلات المكتملة</h2><div id="completedProductions"></div></div></section>
+<section id="stock" class="panel"><div class="box"><h2>رصيد المخزون</h2><div class="small">الرصيد محسوب لكل صنف ونوع ووحدة بشكل مستقل.</div><div id="stocklist"></div></div>
+<div class="box" style="margin-top:10px"><h2>نسخة احتياطية</h2><button class="btn secondary" id="export">تصدير نسخة احتياطية</button><button class="btn secondary" id="importBtn">استيراد نسخة قديمة</button><input id="importFile" type="file" accept="application/json,.json" style="display:none"><div class="small">قبل الانتقال من النسخة القديمة: صدّر نسخة JSON منها، ثم استوردها هنا للحفاظ على الفواتير والحسابات.</div><button class="btn danger" id="clear">مسح كل البيانات من هذا الجهاز</button></div></section>
+</div>
+<script>
+const KEY='milko_manager_v2';let data;try{data=JSON.parse(localStorage.getItem(KEY)||'{"moves":[]}')}catch(e){try{localStorage.setItem(KEY+'_corrupt_backup',localStorage.getItem(KEY)||'')}catch(_){}data={moves:[]};alert('تعذر قراءة البيانات القديمة؛ احتفظنا بنسخة خام احتياطية قبل بدء بيانات جديدة. لا تسجل حركات جديدة قبل استعادة النسخة إن كانت تحتوي بيانات مهمة.');}data.moves=data.moves||[];data.payments=data.payments||[];data.users=data.users||[];data.productions=data.productions||[];data.audit=data.audit||[];data.parties=data.parties||{suppliers:[],customers:[]};data.parties.suppliers=data.parties.suppliers||[];data.parties.customers=data.parties.customers||[];data.moves.forEach((m,i)=>{if(!m.id)m.id='old-'+i;if(m.cancelled===undefined)m.cancelled=false});data.users=[...new Set(['نبيل','ضياء','نجاة','سندس','أمنية','عبد المجيد',...data.users])];
+function saveData(){localStorage.setItem(KEY,JSON.stringify(data))}
+// تصحيح بيانات الفواتير القديمة: إذا كانت قشطة ووحدتها جردل، فالكمية نفسها هي عدد الجرادل.
+// هذا يمنع ظهور رصيد صفر بسبب ترك خانة الجرادل الاختيارية فارغة.
+let migratedBucketInvoices=0;
+for(const m of data.moves){
+ if(m.product==='قشطة'&&m.unit==='جردل'&&Number.isFinite(Number(m.qty))&&Number(m.qty)>=0){
+  if(Number(m.buckets||0)!==Number(m.qty)){m.buckets=Number(m.qty);migratedBucketInvoices++;}
+ }
+}
+if(migratedBucketInvoices){saveData();}
+function renderUsers(){const sel=$('user'),current=sel.value;sel.innerHTML=data.users.map(n=>`<option>${esc(n)}</option>`).join('');if(data.users.includes(current))sel.value=current;$('usersCount').textContent=data.users.length;$('usersNames').textContent=data.users.join(' – ')}
+const $=id=>document.getElementById(id),fmt=n=>Number(n||0).toLocaleString('ar-EG',{maximumFractionDigits:2});
+const today=()=>new Date().toISOString().slice(0,10);$('date').value=today();
+function tab(id){document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id))}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+function calc(){let t=(+$('qty').value||0)*(+$('price').value||0),p=(+$('paid').value||0);$('total').textContent=fmt(t)+' جنيه';$('remaining').textContent=fmt(t-p)+' جنيه';$('remaining').style.color=t-p<0?'#b42318':'#8a5b00'}
+['qty','price','paid'].forEach(id=>$(id).addEventListener('input',calc));
+function updateFields(){let k=$('kind').value,p=$('product').value;$('partyLabel').textContent=k==='شراء'?'اسم المورد':'اسم العميل';$('party').placeholder=k==='شراء'?'اكتب اسم المورد':'اكتب اسم العميل';$('typeWrap').classList.toggle('hidden',!['قشطة','زبدة بلدي'].includes(p));}
+$('kind').onchange=updateFields;$('product').onchange=updateFields;updateFields();
+function clearMissing(id){const wrap=$('wrap-'+id);if(wrap)wrap.classList.remove('missing')}
+function markMissing(id,message){
+ const wrap=$('wrap-'+id);if(wrap)wrap.classList.add('missing');
+ const field=$(id);if(field){field.focus({preventScroll:true});field.scrollIntoView({behavior:'smooth',block:'center'});}
+ $('msg').textContent=message;$('msg').style.color='#b42318';
+}
+['kind','product','subtype','unit','qty','price','party','date'].forEach(id=>{
+ const el=$(id);if(el){el.addEventListener('input',()=>clearMissing(id));el.addEventListener('change',()=>clearMissing(id));}
+});
+function activeMoves(){return data.moves.filter(m=>!m.cancelled)}
+function stockQty(product,subtype,unit){let n=activeMoves().reduce((s,m)=>s+(m.product===product&&m.subtype===(subtype||'')&&m.unit===unit?(m.kind==='شراء'?m.qty:-m.qty):0),0);if(product==='قشطة'&&unit==='جردل')n-=data.productions.filter(p=>p.subtype===(subtype||'')).reduce((s,p)=>s+(+p.buckets||0),0);if(product==='زبدة بلدي'&&unit==='كيلو')n+=data.productions.filter(p=>p.status==='تم الإنتاج'&&p.subtype===(subtype||'')).reduce((s,p)=>s+(+p.outputKg||0),0);return n}
+function bucketBalance(subtype){let incoming=activeMoves().filter(m=>m.kind==='شراء'&&m.product==='قشطة'&&m.subtype===subtype).reduce((s,m)=>s+(+m.buckets||0),0);let salesOut=activeMoves().filter(m=>m.kind==='بيع'&&m.product==='قشطة'&&m.subtype===subtype).reduce((s,m)=>s+(+m.buckets||0),0);let productionOut=data.productions.filter(p=>p.subtype===subtype).reduce((s,p)=>s+(+p.buckets||0),0);return {incoming,salesOut,productionOut,remaining:incoming-salesOut-productionOut}}
+function audit(action,kind,id,details=''){data.audit.unshift({id:Date.now()+Math.random(),action,kind,recordId:id,details,user:$('user').value,at:new Date().toISOString()});}
+function partyKey(name){return String(name||'').trim().replace(/\s+/g,' ').toLocaleLowerCase('ar');}
+function addPartyName(kind,name){name=String(name||'').trim().replace(/\s+/g,' ');if(!name)return;let list=kind==='شراء'?data.parties.suppliers:data.parties.customers;if(!list.some(x=>partyKey(x)===partyKey(name)))list.push(name);}
+// ترحيل أسماء الموردين والعملاء من كل الفواتير القديمة، حتى الملغاة، مرة واحدة.
+for(const m of data.moves){if(m.kind==='شراء')addPartyName('شراء',m.party);else if(m.kind==='بيع')addPartyName('بيع',m.party);}
+function fillPartySuggestions(){let kind=$('kind').value,names=kind==='شراء'?data.parties.suppliers:data.parties.customers;$('partySuggestions').innerHTML=names.map(n=>`<option value="${esc(n)}"></option>`).join('')}
+function renderBucketPage(){let types=['بقري','جموسي','حادق بقري'],totals=types.map(t=>({type:t,...bucketBalance(t)}));let sum=k=>totals.reduce((s,x)=>s+x[k],0);$('bucketSummary').innerHTML=[['الجرادل الموردة',sum('incoming')],['المباعة/المسحوبة بالفواتير',sum('salesOut')],['المسحوبة للتصنيع',sum('productionOut')],['المتبقي',sum('remaining')]].map(([k,v])=>`<div class="card"><div class="kicker">${k}</div><div class="num">${fmt(v)}</div><div class="small">جردل</div></div>`).join('');$('bucketDetails').innerHTML=totals.map(x=>`<div class="details"><b>قشطة ${x.type}</b><div class="meta"><span class="pill">موردة ${fmt(x.incoming)}</span><span class="pill">مباعة ${fmt(x.salesOut)}</span><span class="pill">تصنيع ${fmt(x.productionOut)}</span><span class="pill ${x.remaining<0?'status bad':'status'}">متبقي ${fmt(x.remaining)}</span></div>${x.remaining<0?'<div class="small" style="color:#b42318">تنبيه: المسحوب أكبر من المورد لهذا النوع.</div>':''}</div>`).join('')}
+function renderProduction(){let pending=data.productions.filter(p=>p.status!=='تم الإنتاج'),done=data.productions.filter(p=>p.status==='تم الإنتاج');$('pendingProductions').innerHTML=pending.length?pending.map(p=>`<div class="pending-card"><b>تشغيلة #${esc(String(p.number))} — قشطة ${esc(p.subtype)}</b><div class="small">${esc(p.date)} • ${fmt(p.buckets)} جردل • ${esc(p.user||'')}</div>${p.note?`<div class="small">${esc(p.note)}</div>`:''}<label>وزن الزبدة الناتجة (كيلو)</label><input type="number" min="0.001" step="0.001" id="output-${esc(String(p.id))}" placeholder="اكتب الوزن بالكيلو"><button class="btn" onclick="completeProduction('${esc(String(p.id))}')">تسجيل الناتج وإتمام التشغيلة</button></div>`).join(''):'<div class="small">لا توجد تشغيلات معلقة حاليًا.</div>';$('completedProductions').innerHTML=done.length?`<div class="wide-table"><table><thead><tr><th>رقم التشغيلة</th><th>النوع</th><th>الجرادل</th><th>الزبدة الناتجة</th><th>تاريخ البدء</th><th>المستخدم</th></tr></thead><tbody>${done.slice().reverse().map(p=>`<tr><td>#${esc(String(p.number))}</td><td>${esc(p.subtype)}</td><td>${fmt(p.buckets)}</td><td>${fmt(p.outputKg)} كجم</td><td>${esc(p.date)}</td><td>${esc(p.user||'')}</td></tr>`).join('')}</tbody></table></div>`:'<div class="small">لا توجد تشغيلات مكتملة بعد.</div>'}
+window.completeProduction=function(id){let p=data.productions.find(x=>String(x.id)===String(id));if(!p||p.status==='تم الإنتاج')return;let val=$('output-'+id)?.value,kg=Number(val);if(!Number.isFinite(kg)||kg<=0){alert('اكتب وزن الزبدة الناتجة بالكيلو بشكل صحيح.');return}p.outputKg=kg;p.status='تم الإنتاج';p.completedAt=new Date().toISOString();p.completedBy=$('user').value;audit('إتمام تشغيلة','تصنيع',p.id,'الناتج '+kg+' كجم زبدة');saveData();render();};
+let invoiceSaving=false,lastSavedInvoiceFingerprint='';
+const invoiceFields=['kind','product','subtype','unit','qty','price','paid','party','date','buckets','note','user'];
+function invoiceFingerprint(){return JSON.stringify(invoiceFields.map(id=>$(id)?.value??''));}
+invoiceFields.forEach(id=>{const el=$(id);if(el){el.addEventListener('input',()=>{if(!invoiceSaving)lastSavedInvoiceFingerprint='';});el.addEventListener('change',()=>{if(!invoiceSaving)lastSavedInvoiceFingerprint='';});}});
+$('save').onclick=()=>{
+ if(invoiceSaving)return;
+ document.querySelectorAll('.field.missing').forEach(x=>x.classList.remove('missing'));
+ let kind=$('kind').value,product=$('product').value,unit=$('unit').value,qtyRaw=$('qty').value,priceRaw=$('price').value,paidRaw=$('paid').value,party=$('party').value.trim(),subtype=$('subtype').value,date=$('date').value;
+ const required=[['qty',qtyRaw!==''&&Number(qtyRaw)>0,'اكتب الكمية بشكل صحيح.'],['price',priceRaw!==''&&Number(priceRaw)>=0,'اكتب سعر الوحدة.'],['party',!!party,'اكتب اسم المورد أو العميل.'],['date',!!date,'حدد تاريخ الفاتورة.']];
+ for(const [id,ok,message] of required){if(!ok){markMissing(id,message);return}}
+ if(['قشطة','زبدة بلدي'].includes(product)&&!subtype){markMissing('subtype','اختار نوع القشطة أو الزبدة.');return}
+ let qty=Number(qtyRaw),price=Number(priceRaw),paid=Number(paidRaw||0);
+ if(!Number.isFinite(qty)||!Number.isFinite(price)||!Number.isFinite(paid)||paid<0){$('msg').textContent='راجع الكمية والسعر والمدفوع.';return}
+ if(paid>qty*price){$('msg').textContent='المدفوع لا يمكن أن يزيد عن إجمالي الفاتورة.';return}
+ const fingerprint=invoiceFingerprint();
+ if(fingerprint===lastSavedInvoiceFingerprint){$('msg').textContent='الفاتورة دي اتحفظت بالفعل. غيّر البيانات لو عاوز تسجل فاتورة جديدة.';$('msg').style.color='#b42318';return}
+ // اقفل الحفظ فورًا، مع ضمان فتحه دائمًا حتى لو حصل خطأ أثناء الحفظ أو تحديث الشاشة.
+ invoiceSaving=true;$('save').disabled=true;$('save').textContent='جارٍ الحفظ...';
+ let moveId=null,recordInserted=false;
+ try{
+  let stock=stockQty(product,subtype,unit);
+  if(kind==='بيع'&&qty>stock)throw new Error('الرصيد غير كافٍ لهذا الصنف والنوع والوحدة. الرصيد الحالي: '+fmt(stock)+' '+unit);
+  const bucketsVal=(product==='قشطة'&&unit==='جردل')?qty:Number($('buckets').value||0);
+  if(!Number.isInteger(bucketsVal)||bucketsVal<0)throw new Error('عدد الجرادل يجب أن يكون صفرًا أو رقمًا صحيحًا موجبًا.');
+  if(kind==='بيع'&&product==='قشطة'&&bucketsVal>bucketBalance(subtype).remaining)throw new Error('عدد جرادل القشطة المسحوبة أكبر من رصيد الجرادل المتاح لهذا النوع.');
+  const stockBefore=stock,stockAfter=kind==='بيع'?stock-qty:stock+qty;
+  moveId='INV-'+Date.now()+'-'+Math.random().toString(36).slice(2,7);
+  addPartyName(kind,party);data.moves.unshift({id:moveId,invoiceNo:moveId,kind,product,subtype:['قشطة','زبدة بلدي'].includes(product)?subtype:'',unit,qty,price,total:qty*price,paid,remaining:qty*price-paid,party,buckets:bucketsVal,note:$('note').value.trim(),user:$('user').value,date,createdAt:new Date().toISOString(),cancelled:false,stockBefore:kind==='بيع'?stockBefore:undefined,stockAfter:kind==='بيع'?stockAfter:undefined});recordInserted=true;
+  audit('إنشاء فاتورة',kind,moveId,party+' — '+product);
+  saveData();lastSavedInvoiceFingerprint=fingerprint;
+  // لا نسمح بتسجيلها ثانية حتى لو تعطل تحديث الواجهة بعد نجاح التخزين.
+  $('qty').value='';$('price').value='';$('paid').value='';$('party').value='';$('buckets').value='';$('note').value='';$('subtype').value='';$('date').value=today();calc();
+  $('msg').textContent='تم حفظ الفاتورة رقم '+moveId+' بنجاح.';$('msg').style.color='#187044';
+  try{render();}catch(renderError){console.error(renderError);$('msg').textContent='تم حفظ الفاتورة رقم '+moveId+'، لكن تعذر تحديث العرض. حدّث الصفحة لمراجعة الرصيد.';}
+ }catch(err){
+  console.error(err);
+  // لو تم إدراج الفاتورة بالفعل، لا نتركها قابلة لإعادة الحفظ.
+  if(recordInserted&&moveId&&data.moves.some(m=>m.id===moveId)){
+   try{saveData();lastSavedInvoiceFingerprint=fingerprint;}catch(saveErr){console.error(saveErr)}
+   $('msg').textContent='الفاتورة أُضيفت للسجل، لكن حدث خطأ أثناء إكمال العرض. حدّث الصفحة وتأكد من ظهورها قبل إعادة إدخالها.';
+  }else{$('msg').textContent=err?.message||'حصل خطأ أثناء الحفظ. راجع البيانات وحاول مرة أخرى.';}
+  $('msg').style.color='#b42318';
+ }finally{
+  invoiceSaving=false;$('save').disabled=false;$('save').textContent='حفظ الفاتورة';
+ }
+};
+function groupMoves(kind){let map={};activeMoves().filter(m=>m.kind===kind).forEach(m=>(map[m.party]??=[]).push(m));return map}
+let selectedPartyKind='شراء',selectedPartyName='';
+function partyHTML(kind,name,arr){
+ let total=arr.reduce((s,m)=>s+m.total,0),paid=arr.reduce((s,m)=>s+m.paid,0),remain=arr.reduce((s,m)=>s+m.remaining,0),buckets=arr.reduce((s,m)=>s+m.buckets,0),qty=arr.reduce((s,m)=>s+m.qty,0);
+ let extra=data.payments.filter(x=>x.kind===kind&&x.party===name).reduce((s,x)=>s+x.amount,0);remain=Math.max(0,remain-extra);paid+=extra;
+ let safe=encodeURIComponent(name);
+ return `<button class="party" onclick="openParty('${kind}','${safe}')"><strong>${esc(name)} <span style="float:left;color:#245b4d">فتح الحساب ←</span></strong><div class="meta"><span class="pill">${arr.length} فاتورة</span><span class="pill">${fmt(buckets)} جردل</span><span class="pill">كمية ${fmt(qty)}</span><span class="pill">إجمالي ${fmt(total)} ج</span></div><div class="small">المدفوع/المحصّل: ${fmt(paid)} ج • المتبقي: ${fmt(remain)} ج • آخر حركة: ${arr[0].date}</div></button>`;
+}
+function openParty(kind,encodedName){
+ selectedPartyKind=kind;selectedPartyName=decodeURIComponent(encodedName);
+ renderPartyDetail();tab('partyDetail');
+}
+function renderPartyDetail(){
+ const all=data.moves.filter(m=>m.kind===selectedPartyKind&&m.party===selectedPartyName);const active=all.filter(m=>!m.cancelled);
+ const total=active.reduce((s,m)=>s+m.total,0),invoicePaid=active.reduce((s,m)=>s+m.paid,0),invoiceRemain=active.reduce((s,m)=>s+m.remaining,0);
+ const partyPayments=data.payments.filter(x=>x.kind===selectedPartyKind&&x.party===selectedPartyName);
+ const extraPaid=partyPayments.reduce((s,x)=>s+x.amount,0),paid=invoicePaid+extraPaid,remain=Math.max(0,invoiceRemain-extraPaid);
+ $('paymentHint').textContent=selectedPartyKind==='بيع'?'سجّل أي مبلغ يستلمه المشروع من العميل كتحصيل.':'سجّل أي مبلغ يدفعه المشروع للمورد كسداد.';
+ $('paymentLabel').textContent=selectedPartyKind==='بيع'?'مبلغ التحصيل (جنيه)':'مبلغ السداد (جنيه)';
+ $('paymentDate').value=today();$('paymentAmount').value='';$('paymentNote').value='';$('paymentMsg').textContent='';
+ $('partyTitle').textContent=(selectedPartyKind==='شراء'?'حساب المورد: ':'حساب العميل: ')+selectedPartyName;
+ $('partySummary').innerHTML=`<div class="cards"><div class="card"><div class="kicker">عدد الفواتير</div><div class="num">${all.length}</div></div><div class="card"><div class="kicker">إجمالي الحساب</div><div class="num">${fmt(total)}</div><div class="small">جنيه</div></div><div class="card"><div class="kicker">المدفوع</div><div class="num">${fmt(paid)}</div><div class="small">جنيه</div></div><div class="card"><div class="kicker">المتبقي</div><div class="num">${fmt(remain)}</div><div class="small">جنيه</div></div></div>`;
+ const days={};all.forEach(m=>(days[m.date]??=[]).push(m));
+ const dayKeys=Object.keys(days).sort((a,b)=>b.localeCompare(a));
+ $('paymentHistory').innerHTML=partyPayments.length?`<div style="overflow:auto"><table><thead><tr><th>النوع</th><th>التاريخ</th><th>المبلغ</th><th>المستخدم</th><th>ملاحظة</th></tr></thead><tbody>${partyPayments.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(x=>`<tr><td>${x.kind==='بيع'?'تحصيل من العميل':'سداد للمورد'}</td><td>${esc(x.date)}</td><td>${fmt(x.amount)} ج</td><td>${esc(x.user)}</td><td>${esc(x.note||'—')}</td></tr>`).join('')}</tbody></table></div>`:'<div class="small">لا توجد تحصيلات أو مدفوعات إضافية مسجلة لهذا الحساب.</div>';
+ $('partyDays').innerHTML=dayKeys.length?dayKeys.map((day,i)=>{let arr=days[day],valid=arr.filter(m=>!m.cancelled),dayTotal=valid.reduce((s,m)=>s+m.total,0),dayRemain=valid.reduce((s,m)=>s+m.remaining,0),id='dayDetail'+i;
+ return `<div class="details"><button class="party" style="margin:0" onclick="document.getElementById('${id}').classList.toggle('hidden')"><strong>📅 ${day} <span style="float:left">عرض فواتير اليوم ⌄</span></strong><div class="meta"><span class="pill">${arr.length} فاتورة</span><span class="pill">الإجمالي ${fmt(dayTotal)} ج</span><span class="pill">المتبقي ${fmt(dayRemain)} ج</span></div></button><div id="${id}" class="hidden" style="overflow:auto;margin-top:10px"><table><thead><tr><th>الصنف والنوع</th><th>الكمية</th><th>الجرادل</th><th>السعر</th><th>الإجمالي</th><th>المدفوع</th><th>المتبقي</th><th>المستخدم</th><th>ملاحظة المخزون</th></tr></thead><tbody>${arr.map(m=>`<tr class="${m.cancelled?'cancelled':''}"><td>${esc(m.invoiceNo||m.id)}<br>${esc(m.product)} ${m.subtype?'<br>'+esc(m.subtype):''}<br><span class="status ${m.cancelled?'bad':''}">${m.cancelled?'ملغاة':'سارية'}</span></td><td>${fmt(m.qty)} ${esc(m.unit)}</td><td>${fmt(m.buckets)}</td><td>${fmt(m.price)}</td><td>${fmt(m.total)}</td><td>${fmt(m.paid)}</td><td>${fmt(m.remaining)}</td><td>${esc(m.user)}</td><td>${m.kind==='بيع'&&m.stockBefore!==undefined?`كان ${fmt(m.stockBefore)} ${esc(m.unit)}، سحب ${fmt(m.qty)}، متبقي ${fmt(m.stockAfter)} ${esc(m.unit)}`:'—'}${!m.cancelled?`<div class="invoice-actions"><button class="btn danger" onclick="cancelInvoice('${esc(String(m.id))}')">إلغاء الفاتورة</button></div>`:''}</td></tr>`).join('')}</tbody></table></div></div>`;
+ }).join(''):'<div class="small">لا توجد حركات مسجلة لهذا الحساب.</div>';
+}
+window.cancelInvoice=function(id){let m=data.moves.find(x=>String(x.id)===String(id));if(!m||m.cancelled)return;let legacyPayments=data.payments.filter(x=>x.kind===m.kind&&x.party===m.party&&!Array.isArray(x.allocations));if(legacyPayments.length){alert('لا يمكن إلغاء هذه الفاتورة آليًا الآن؛ يوجد سداد/تحصيل مسجل على مستوى الحساب وغير موزع على فواتير بعينها. يلزم تسوية الدفعات أولًا حتى لا يتغير رصيد الحساب بشكل خاطئ.');return}if(m.kind==='شراء'&&m.product==='قشطة'&&m.buckets>0&&m.buckets>bucketBalance(m.subtype).remaining){alert('لا يمكن إلغاء الفاتورة لأن بعض جرادلها دخلت في تشغيلات تصنيع أو تم سحبها، وسيصبح رصيد الجرادل بالسالب.');return}if(!confirm('تأكيد إلغاء الفاتورة '+(m.invoiceNo||m.id)+'؟ ستظل محفوظة في السجل بحالة ملغاة، وسيتم استبعاد أثرها من إجماليات الحساب والمخزون.'))return;m.cancelled=true;m.cancelledAt=new Date().toISOString();m.cancelledBy=$('user').value;audit('إلغاء فاتورة',m.kind,m.id,'فاتورة '+(m.invoiceNo||m.id)+' — '+m.party);saveData();render();renderPartyDetail();};
+function savePayment(){
+ const amount=+$('paymentAmount').value,date=$('paymentDate').value||today(),note=$('paymentNote').value.trim();
+ if(!(amount>0)||!Number.isFinite(amount)){$('paymentMsg').textContent='اكتب مبلغًا صحيحًا أكبر من صفر.';return}
+ const current=activeMoves().filter(m=>m.kind===selectedPartyKind&&m.party===selectedPartyName).reduce((s,m)=>s+m.remaining,0);
+ const previous=data.payments.filter(x=>x.kind===selectedPartyKind&&x.party===selectedPartyName).reduce((s,x)=>s+x.amount,0);
+ if(amount>Math.max(0,current-previous)){$('paymentMsg').textContent='المبلغ أكبر من الرصيد المستحق حاليًا ('+fmt(Math.max(0,current-previous))+' جنيه).';return}
+ data.payments.unshift({id:Date.now(),kind:selectedPartyKind,party:selectedPartyName,amount,date,note,user:$('user').value});
+ localStorage.setItem(KEY,JSON.stringify(data));render();renderPartyDetail();$('paymentMsg').textContent='تم تسجيل الدفعة وتحديث الرصيد.';
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+let pur=activeMoves().filter(m=>m.kind==='شراء'),sal=activeMoves().filter(m=>m.kind==='بيع');
+$('purchasesTotal').textContent=fmt(pur.reduce((s,m)=>s+m.total,0));$('salesTotal').textContent=fmt(sal.reduce((s,m)=>s+m.total,0));$('count').textContent=activeMoves().length;
+ renderUsers();
+ // ربح تقديري: المبيعات ناقص تكلفة الشراء المتوسطة لنفس الصنف والنوع والوحدة
+ let estimatedProfit=0;
+ sal.forEach(m=>{let buys=pur.filter(b=>b.product===m.product&&b.subtype===(m.subtype||'')&&b.unit===m.unit);let buyQty=buys.reduce((s,b)=>s+b.qty,0),buyValue=buys.reduce((s,b)=>s+b.total,0);if(buyQty>0)estimatedProfit+=m.total-(m.qty*(buyValue/buyQty));});
+ $('profitTotal').textContent=fmt(estimatedProfit);
+$('recent').innerHTML=data.moves.length?data.moves.slice(0,6).map(m=>`<div class="item"><div><b>${m.kind} – ${esc(m.product)} ${m.subtype?esc(m.subtype):''}</b><div class="small">${esc(m.party)} • ${esc(m.user)} • ${m.date}${m.kind==='بيع'&&m.stockBefore!==undefined?`<br>كان موجود ${fmt(m.stockBefore)} ${esc(m.unit)} • اتسحب ${fmt(m.qty)} • متبقي ${fmt(m.stockAfter)}`:''}</div></div><div>${fmt(m.qty)} ${esc(m.unit)}<br><b>${fmt(m.total)} ج</b></div></div>`).join(''):'لا توجد حركات مسجلة.';
+let suppliers=groupMoves('شراء'),customers=groupMoves('بيع');$('supplierCount').textContent=Object.keys(suppliers).length+' مورد';$('customerCount').textContent=Object.keys(customers).length+' عميل';
+$('supplierList').innerHTML=Object.keys(suppliers).length?Object.entries(suppliers).map(([n,a])=>partyHTML('شراء',n,a)).join(''):'<div class="small">لم يتم تسجيل مشتريات بعد. سجّل فاتورة شراء باسم المورد ليظهر هنا.</div>';
+$('customerList').innerHTML=Object.keys(customers).length?Object.entries(customers).map(([n,a])=>partyHTML('بيع',n,a)).join(''):'<div class="small">لم يتم تسجيل مبيعات بعد. سجّل فاتورة بيع باسم العميل ليظهر هنا.</div>';
+let prods=['قشطة','زبدة بلدي','سمنة بلدي','لبن خض'],types=['','بقري','جموسي','حادق بقري'],units=['جردل','كيلو','طن'];
+$('stocklist').innerHTML=prods.map(p=>{let ts=['قشطة','زبدة بلدي'].includes(p)?types.slice(1):[''];return `<div class="item" style="display:block"><b>${p}</b>${ts.map(t=>`<div class="item"><span>${t||'إجمالي الصنف'}</span><span>${units.map(u=>{let q=stockQty(p,t||'',u);return `<span class="pill">${fmt(q)} ${u}</span>`}).join(' ')}</span></div>`).join('')}</div>`}).join('');renderBucketPage();renderProduction();$('auditList').innerHTML=data.audit.length?data.audit.slice(0,100).map(a=>`<div class="item"><div><b>${esc(a.action)}</b><div class="small">${esc(a.kind)} • ${esc(a.details||a.recordId||'')} • ${esc(a.user||'')}</div></div><span class="small">${new Date(a.at).toLocaleString('ar-EG')}</span></div>`).join(''):'لا توجد تعديلات مسجلة بعد.';
+}
+$('kind').addEventListener('change',fillPartySuggestions);$('party').addEventListener('focus',fillPartySuggestions);$('prodDate').value=today();
+$('startProduction').onclick=()=>{let subtype=$('prodType').value,buckets=Number($('prodBuckets').value),date=$('prodDate').value||today(),note=$('prodNote').value.trim();if(!subtype){$('prodMsg').textContent='اختار نوع القشطة.';return}if(!Number.isInteger(buckets)||buckets<1){$('prodMsg').textContent='اكتب عدد جرادل صحيح أكبر من صفر.';return}let bal=bucketBalance(subtype).remaining;if(buckets>bal){$('prodMsg').textContent='رصيد الجرادل غير كافٍ. المتاح من '+subtype+': '+fmt(bal)+' جردل.';return}let number=(data.productions.reduce((mx,p)=>Math.max(mx,Number(p.number)||0),0)+1);let id='PRD-'+Date.now();data.productions.unshift({id,number,subtype,buckets,date,note,status:'بانتظار الخض',user:$('user').value,createdAt:new Date().toISOString()});audit('بدء تشغيلة','تصنيع',id,subtype+' — '+buckets+' جردل');saveData();render();$('prodType').value='';$('prodBuckets').value='';$('prodNote').value='';$('prodMsg').textContent='تم بدء التشغيلة رقم '+number+' وخصم الجرادل من المخزون.';};
+$('addUser').onclick=()=>{const name=$('newUserName').value.trim();if(!name){$('userMsg').textContent='اكتب اسم المستخدم الأول.';return}if(data.users.some(x=>x.toLowerCase()===name.toLowerCase())){$('userMsg').textContent='الاسم ده موجود بالفعل.';return}data.users.push(name);audit('إضافة مستخدم','مستخدم',name);saveData();renderUsers();$('newUserName').value='';$('userMsg').textContent='تمت إضافة المستخدم.';};
+$('export').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='milko-backup.json';a.click();URL.revokeObjectURL(a.href)};$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{let f=e.target.files?.[0];if(!f)return;try{let imported=JSON.parse(await f.text());if(!imported||!Array.isArray(imported.moves))throw new Error('invalid');if(!confirm('سيتم استبدال بيانات هذه النسخة ببيانات الملف الاحتياطي. هل أنشأت نسخة احتياطية من البيانات الحالية؟'))return;imported.payments=imported.payments||[];imported.users=[...new Set(['نبيل','ضياء','نجاة','سندس','أمنية','عبد المجيد',...(imported.users||[])])];imported.productions=imported.productions||[];imported.audit=imported.audit||[];localStorage.setItem(KEY,JSON.stringify(imported));alert('تم استيراد البيانات. سيتم إعادة فتح البرنامج.');location.reload()}catch(err){alert('ملف النسخة الاحتياطية غير صالح أو لا يحتوي على سجل الفواتير.')}};
+$('clear').onclick=()=>{if(confirm('هل أنت متأكد من مسح كل البيانات من هذا الجهاز؟')){data={moves:[],payments:[],productions:[],audit:[],parties:{suppliers:[],customers:[]},users:['نبيل','ضياء','نجاة','سندس','أمنية','عبد المجيد']};localStorage.setItem(KEY,JSON.stringify(data));render()}};
+render();
+function updateConnectionStatus(){const el=document.getElementById('connectionStatus');if(!el)return;el.textContent=navigator.onLine?'متصل بالإنترنت — هذه النسخة تحفظ البيانات محليًا على هذا الجهاز، والمزامنة السحابية لم تُفعّل بعد.':'بدون إنترنت — تقدر تسجل وتراجع البيانات المحفوظة على هذا الجهاز. ستحتاج اتصالًا عند تفعيل المزامنة السحابية.';el.style.background=navigator.onLine?'#edf5f0':'#fff8e7';el.style.color=navigator.onLine?'#285344':'#77591c';}
+window.addEventListener('online',updateConnectionStatus);window.addEventListener('offline',updateConnectionStatus);updateConnectionStatus();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script></body></html>
